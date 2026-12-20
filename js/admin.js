@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  if (onGitHubPages) return;
+
   if (location.protocol === 'file:') {
     location.replace('http://localhost:3000/admin.html' + location.hash);
     return;

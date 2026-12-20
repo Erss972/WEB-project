@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: dumpycats-api
+    name: dumpycats-erss972
     runtime: node
     plan: free
     region: frankfurt

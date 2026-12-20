@@ -43,7 +43,9 @@
   function webUrl(path) {
     if (!path) return null;
     try {
-      const url = new URL(path, document.baseURI);
+      // На Pages корень сайта находится в подпапке репозитория.
+      const local = onGitHubPages && path.startsWith('/') && !path.startsWith('//');
+      const url = new URL(local ? '.' + path : path, document.baseURI);
       return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
     } catch {
       return null;
@@ -145,8 +147,13 @@
   async function loadTranslations() {
     const request = ++requestNumber;
     if (!entries.length) showStatus('Загрузка переводов…');
+    const slow = setTimeout(() => {
+      if (request === requestNumber && !entries.length) {
+        showStatus('Сервер запускается. Загрузка переводов может занять около минуты…');
+      }
+    }, 5000);
     try {
-      const response = await fetch('/api/translations');
+      const response = await fetch(serverOrigin + '/api/translations');
       if (!response.ok) throw new Error('HTTP ' + response.status);
       const translations = await response.json();
       if (request !== requestNumber) return;
@@ -168,12 +175,18 @@
     } catch {
       if (request !== requestNumber) return;
       showStatus('Не удалось загрузить переводы. Попробуйте ещё раз.', true);
+    } finally {
+      clearTimeout(slow);
     }
   }
 
   retry.addEventListener('click', loadTranslations);
   search.addEventListener('input', () => filterEntries());
-  if ('BroadcastChannel' in window) {
+  if (onGitHubPages) {
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) loadTranslations();
+    });
+  } else if ('BroadcastChannel' in window) {
     const changes = new BroadcastChannel('dumpycats-catalog');
     changes.addEventListener('message', loadTranslations);
   }

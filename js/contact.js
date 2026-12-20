@@ -7,6 +7,7 @@
   }
 
   const form = document.getElementById('contact-form');
+  if (onGitHubPages) form.action = serverOrigin + form.getAttribute('action');
   const status = document.getElementById('contact-status');
   const submitButton = form.querySelector('button[type="submit"]');
   const fields = Array.from(form.querySelectorAll('input, textarea'));
