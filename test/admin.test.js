@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { randomBytes } from 'node:crypto';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -41,6 +42,31 @@ test('Без файла, с повреждённой записью или не�
   for (const invalid of [undefined, null, 246, ['0246'], '', '0246 ', 'x'.repeat(129)]) {
     assert.equal(await verifyLoginToken(invalid, file), false);
   }
+});
+
+test('В облаке вход требует отдельного длинного токена и не принимает локальный код', async t => {
+  const file = tokenFile(t);
+  const local = await issueLoginToken(file, '0345');
+  assert.throws(() => createAdminAuth(file, local), /ADMIN_TOKEN/);
+  const secret = randomBytes(32).toString('base64url');
+  const admin = createAdminAuth(file, secret);
+  const app = express();
+  app.set('trust proxy', 1);
+  app.post('/session', sameOrigin, express.json(), admin.login);
+  const server = app.listen(0, '127.0.0.1');
+  t.after(() => server.close());
+  await once(server, 'listening');
+  const host = '127.0.0.1:' + server.address().port;
+  const login = (token, origin = 'https://' + host) => fetch('http://' + host + '/session', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Forwarded-Proto': 'https', origin },
+    body: JSON.stringify({ token })
+  });
+  assert.equal((await login(local)).status, 401);
+  assert.equal((await login(secret, 'https://erss972.github.io')).status, 403);
+  const response = await login(secret);
+  assert.equal(response.status, 204);
+  assert.match(response.headers.get('set-cookie'), /; Secure/);
 });
 
 test('Сессия, проверка источника запроса, выход и срок действия', async t => {

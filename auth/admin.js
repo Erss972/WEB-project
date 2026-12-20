@@ -1,4 +1,5 @@
 import cookie from 'cookie';
+import { timingSafeEqual } from 'node:crypto';
 import { verifyLoginToken, digest, matchesToken, newToken } from './tokens.js';
 
 const sessionCookie = 'dumpycats_admin';
@@ -18,8 +19,12 @@ export function sameOrigin(req, res, next) {
   next();
 }
 
-export function createAdminAuth(tokenFile) {
-  // У локального сайта один администратор. Новый вход завершает предыдущую сессию.
+export function createAdminAuth(tokenFile, onlineToken) {
+  if (onlineToken !== undefined && !/^[\x21-\x7e]{32,128}$/.test(onlineToken)) {
+    throw new Error('Для публичного сервера нужен отдельный ADMIN_TOKEN длиной от 32 до 128 символов.');
+  }
+  const onlineHash = onlineToken === undefined ? null : digest(onlineToken);
+  // Новый вход завершает предыдущую сессию.
   let session = null;
   let failures = 0;
   let retryAt = 0;
@@ -45,7 +50,11 @@ export function createAdminAuth(tokenFile) {
     }
     // Учитываем параллельные попытки до начала асинхронной проверки.
     failures++;
-    if (!await verifyLoginToken(req.body?.token, tokenFile)) {
+    const input = req.body?.token;
+    const valid = onlineHash
+      ? typeof input === 'string' && timingSafeEqual(digest(input), onlineHash)
+      : await verifyLoginToken(input, tokenFile);
+    if (!valid) {
       return res.status(401).json({ error: 'Неверный токен.' });
     }
 

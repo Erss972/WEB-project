@@ -3,17 +3,35 @@ import pg from 'pg';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createAdminAuth, sameOrigin } from './auth/admin.js';
+import { databaseOptions, online } from './database/config.js';
 
 const app = express();
-const pool = new pg.Pool({ connectionTimeoutMillis: 5000 });
+const pool = new pg.Pool({ ...databaseOptions, max: online ? 5 : 10 });
 const root = fileURLToPath(new URL('.', import.meta.url));
 const api = express.Router();
-const admin = createAdminAuth();
+const admin = createAdminAuth(undefined, online ? process.env.ADMIN_TOKEN || '' : undefined);
+const pagesOrigin = 'https://erss972.github.io';
 const readJson = express.json({ limit: '32kb' });
 const MIN_MESSAGE_LENGTH = 10;
 
 pool.on('error', error => console.error('Ошибка соединения с PostgreSQL:', error.message));
 app.disable('x-powered-by');
+if (online) {
+  app.set('trust proxy', 1);
+  app.use('/api', (req, res, next) => {
+    const method = req.method === 'OPTIONS' ? req.get('Access-Control-Request-Method') : req.method;
+    const isPublic = (method === 'GET' && req.path === '/translations') ||
+      (method === 'POST' && req.path === '/messages');
+    if (!isPublic) return next();
+    res.vary('Origin');
+    if (req.get('Origin') !== pagesOrigin) return next();
+    res.set('Access-Control-Allow-Origin', pagesOrigin);
+    if (req.method !== 'OPTIONS') return next();
+    res.set('Access-Control-Allow-Methods', method);
+    res.set('Access-Control-Allow-Headers', 'Content-Type');
+    res.status(204).end();
+  });
+}
 app.use('/api', api);
 
 app.use(['/admin.html', '/admin/session'], (_req, res, next) => {
@@ -78,6 +96,7 @@ function readOptionalUrl(value, field, limit, allowLocalPath) {
 
 api.get('/translations', async (_req, res) => {
   const { rows } = await pool.query('SELECT * FROM translations ORDER BY id');
+  res.set('Cache-Control', 'no-store');
   res.json(rows);
 });
 
@@ -174,4 +193,6 @@ app.use((error, _req, res, next) => {
 });
 
 const port = Number(process.env.PORT ?? 3000);
-app.listen(port, '127.0.0.1', () => console.log(`DumpyCats — http://localhost:${port}`));
+app.listen(port, online ? '0.0.0.0' : '127.0.0.1', () => {
+  console.log(online ? `DumpyCats запущен на порту ${port}` : `DumpyCats — http://localhost:${port}`);
+});
