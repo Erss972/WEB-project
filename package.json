@@ -1,0 +1,21 @@
+{
+  "name": "dumpycats",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "admin:token": "node auth/issue-token.js",
+    "test": "node --test",
+    "prestart": "node --env-file-if-exists=.env database/start-local.js",
+    "start": "node --env-file-if-exists=.env server.js",
+    "db:init": "node --env-file-if-exists=.env database/init.js"
+  },
+  "dependencies": {
+    "cookie": "^0.7.2",
+    "express": "^5.1.0",
+    "pg": "^8.16.3"
+  }
+}

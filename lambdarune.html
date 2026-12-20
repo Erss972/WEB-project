@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+    <link rel="preload" href="fonts/fonts8bitoperator_jve.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/translation-detail.css">
+    <script src="js/sounds.js" defer></script>
+    <script src="js/navigation.js" defer blocking="render"></script>
+    <script src="js/game-download.js" defer></script>
+    <title>Lambdarune — Перевод</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="container-svg">
+                <a href="index.html" class="logo-link" aria-label="На главную">
+                    <img src="./img/cat.svg" width="400" height="70" alt="DumpyCats">
+                </a>
+            </div>
+            <nav class="header__nav" aria-label="Основная навигация">
+                <ul class="nav">
+                    <li class="nav__link"><a href="index.html">О нас</a></li>
+                    <li class="nav__link"><a href="translations.html" aria-current="page">Переводы</a></li>
+                    <li class="nav__link"><a href="faq.html">FAQ</a></li>
+                    <li class="nav__link"><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="translations" id="main">
+      <div class="translations__inner translation-detail">
+        <a class="back-link translation-detail__back" href="translations.html"><span aria-hidden="true">←</span> К переводам</a>
+        <h1 class="translations__heading highlight-yellow">Lambdarune</h1>
+
+        <section class="preview translation-detail__overview" aria-labelledby="translation-title">
+          <div class="preview__media translation-detail__media">
+            <img src="./img/lambdarune.jpg" alt="" width="1253" height="854" fetchpriority="high">
+          </div>
+
+          <div class="preview__body game-section">
+            <h2 class="preview__title" id="translation-title">О переводе</h2>
+            <p class="preview__desc">
+              Официальный русский перевод Lambdarune, выполненный командой DumpyCats. Переведены главы 3 и 4, включая все диалоги, интерфейс и игровые предметы.
+            </p>
+            <div class="preview__row">
+              <ul class="tags" aria-label="Сведения о переводе">
+                <li>RPG</li>
+                <li>Русский</li>
+                <li>Главы 3–4</li>
+              </ul>
+              <ul class="platforms" aria-label="Платформы">
+                <li><img src="./img/win.svg" alt="Windows" title="Windows" width="22" height="22"></li>
+                <li><img src="./img/apple.svg" alt="macOS" title="macOS" width="22" height="22"></li>
+                <li><img src="./img/linux.svg" alt="Linux" title="Linux" width="22" height="22"></li>
+                <li><img src="./img/android.svg" alt="Android" title="Android" width="22" height="22"></li>
+              </ul>
+              <span class="status-badge status-badge--done">Готово</span>
+            </div>
+
+            <div class="preview__actions translation-detail__actions">
+              <a class="btn" href="installer.txt" download="установщик.txt">Скачать установщик</a>
+              <a class="back-link" href="#install">Как установить <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+        </section>
+
+        <div class="translation-detail__sections">
+          <section class="preview preview__body" aria-labelledby="chapters-title">
+            <h2 class="game-section__heading highlight-yellow" id="chapters-title">Переведённые главы</h2>
+            <ul class="game-checklist translation-detail__chapters">
+              <li class="game-checklist__item game-checklist__item--done">Глава 3</li>
+              <li class="game-checklist__item game-checklist__item--done">Глава 4</li>
+            </ul>
+          </section>
+
+          <section class="preview preview__body" id="install" aria-labelledby="install-title" tabindex="-1">
+            <h2 class="game-section__heading highlight-yellow" id="install-title">Установка</h2>
+            <ol class="game-steps">
+              <li>В разделе «Переводы» выберите Lambdarune.</li>
+              <li>На ПК скачайте и запустите установщик. Укажите путь к папке с оригинальной игрой и следуйте инструкциям установщика.</li>
+              <li>На Android скачайте и установите Android-порт игры (APK-файл).</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container site-footer__inner">
+        <p>© DumpyCats</p>
+        <ul class="footer-links list-reset">
+          <li>
+            <a href="https://youtube.com/@dumpy_1225?si=F_a1r2VQlKEZzJpb" title="YouTube">
+              <img src="img/youtube.svg" alt="YouTube" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/TheDumpyCats" title="Telegram">
+              <img src="img/telegram.svg" alt="Telegram" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://gamejolt.com/games/deltarune-russifikator-dumpycats/1083434" title="Game Jolt">
+              <img src="img/gamejolt.svg" alt="Game Jolt" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@dumpycats_official?_r=1&amp;_t=ZT-98fM81YxzCA" title="TikTok">
+              <img src="img/tiktok.svg" alt="TikTok" width="36" height="36">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+</body>
+</html>

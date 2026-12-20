@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+    <link rel="preload" href="fonts/fonts8bitoperator_jve.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/sounds.js" defer></script>
+    <script src="js/navigation.js" defer blocking="render"></script>
+    <script src="js/translations.js" defer></script>
+    <title>Переводы</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+
+    <header class="header">
+        <div class="container header__inner">
+            <div class="container-svg">
+                <a href="index.html" class="logo-link" aria-label="На главную">
+                    <img src="./img/cat.svg" width="400" height="70" alt="DumpyCats">
+                </a>
+            </div>
+            <nav class="header__nav" aria-label="Основная навигация">
+                <ul class="nav">
+                    <li class="nav__link"><a href="index.html">О нас</a></li>
+                    <li class="nav__link"><a href="translations.html" aria-current="page">Переводы</a></li>
+                    <li class="nav__link"><a href="faq.html">FAQ</a></li>
+                    <li class="nav__link"><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="translations" id="main">
+      <div class="translations__inner">
+        <h1 class="translations__heading highlight-yellow">Переводы</h1>
+
+        <div class="picker">
+          <div class="picker__controls">
+            <input class="contact-form__input" id="translation-search" type="search"
+                   placeholder="Поиск переводов" aria-label="Поиск по названию или главе"
+                   aria-controls="translation-list" disabled>
+            <ul class="menu" id="translation-list" role="tablist" aria-label="Выбор игры"
+                aria-orientation="vertical" hidden></ul>
+          </div>
+
+          <div class="preview">
+            <div id="catalog-feedback">
+              <div class="preview__body">
+                <p class="preview__desc" role="status">Загрузка переводов…</p>
+                <div class="preview__actions" hidden>
+                  <button class="btn" type="button">Повторить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <template id="translation-tab">
+          <li role="presentation">
+            <button class="menu__item" type="button" role="tab" aria-selected="false" tabindex="-1">
+              <span class="menu__title"></span>
+              <span class="menu__sub"></span>
+            </button>
+          </li>
+        </template>
+
+        <template id="translation-card">
+          <div class="preview__panel" role="tabpanel" tabindex="0" hidden>
+            <div class="preview__media">
+              <img alt="" width="460" height="215" loading="lazy">
+            </div>
+            <div class="preview__body">
+              <h2 class="preview__title"></h2>
+              <p class="preview__desc"></p>
+              <div class="preview__row">
+                <ul class="tags">
+                  <li>RPG</li>
+                  <li>Русский</li>
+                </ul>
+                <ul class="platforms" aria-label="Платформы">
+                  <li><img src="./img/win.svg" alt="Windows" title="Windows" width="22" height="22"></li>
+                  <li><img src="./img/apple.svg" alt="macOS" title="macOS" width="22" height="22"></li>
+                  <li><img src="./img/linux.svg" alt="Linux" title="Linux" width="22" height="22"></li>
+                  <li><img src="./img/android.svg" alt="Android" title="Android" width="22" height="22"></li>
+                </ul>
+              </div>
+              <div class="preview__actions">
+                <a class="btn">Подробнее</a>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <div class="container site-footer__inner">
+        <p>© DumpyCats</p>
+        <ul class="footer-links list-reset">
+          <li>
+            <a href="https://youtube.com/@dumpy_1225?si=F_a1r2VQlKEZzJpb" title="YouTube">
+              <img src="img/youtube.svg" alt="YouTube" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/TheDumpyCats" title="Telegram">
+              <img src="img/telegram.svg" alt="Telegram" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://gamejolt.com/games/deltarune-russifikator-dumpycats/1083434" title="Game Jolt">
+              <img src="img/gamejolt.svg" alt="Game Jolt" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@dumpycats_official?_r=1&amp;_t=ZT-98fM81YxzCA" title="TikTok">
+              <img src="img/tiktok.svg" alt="TikTok" width="36" height="36">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+</body>
+</html>

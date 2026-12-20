@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+    <link rel="preload" href="fonts/fonts8bitoperator_jve.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/sounds.js" defer></script>
+    <script src="js/navigation.js" defer blocking="render"></script>
+    <script src="js/admin-login.js" defer></script>
+    <title>Вход в панель управления — DumpyCats</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="header">
+        <div class="container header__inner">
+            <div class="container-svg">
+                <a href="index.html" class="logo-link" aria-label="На главную">
+                    <img src="./img/cat.svg" width="400" height="70" alt="DumpyCats">
+                </a>
+            </div>
+            <nav class="header__nav" aria-label="Основная навигация">
+                <ul class="nav">
+                    <li class="nav__link"><a href="index.html">О нас</a></li>
+                    <li class="nav__link"><a href="translations.html">Переводы</a></li>
+                    <li class="nav__link"><a href="faq.html">FAQ</a></li>
+                    <li class="nav__link"><a href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contacts admin-login" id="main">
+      <div class="contacts__inner">
+        <h1 class="contacts__heading highlight-yellow" id="login-title">Вход в админку</h1>
+        <form class="contact-form admin-panel" id="admin-login" action="/admin/session"
+              method="post" aria-labelledby="login-title" autocomplete="off">
+          <label class="contact-form__field" for="admin-token">
+            <span class="contact-form__label">Токен администратора</span>
+            <input class="contact-form__input" type="password" id="admin-token" name="token"
+                   required autocomplete="current-password" spellcheck="false" maxlength="128"
+                   placeholder="Введите токен" aria-describedby="token-hint login-status">
+          </label>
+          <small id="token-hint">Токен действует до замены. Сессия длится 2 часа.</small>
+          <p class="contact-form__status" id="login-status" role="alert"></p>
+          <button class="btn" type="submit">Войти</button>
+        </form>
+      </div>
+    </main>
+</body>
+</html>

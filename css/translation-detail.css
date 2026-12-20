@@ -1,0 +1,103 @@
+.translation-detail__back {
+  margin-bottom: 0.75rem;
+}
+
+.translation-detail__overview,
+.translation-detail__sections {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.translation-detail__overview .preview__body {
+  justify-content: center;
+}
+
+.translation-detail__media {
+  position: relative;
+  min-height: clamp(21rem, 32vw, 27rem);
+  aspect-ratio: auto;
+  border-right: 4px solid var(--ink);
+  border-bottom: 0;
+}
+
+.translation-detail__media img {
+  position: absolute;
+  inset: 0;
+}
+
+.translation-detail__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.translation-detail__sections {
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.translation-detail__sections .game-section__heading {
+  margin: 0;
+}
+
+.translation-detail__chapters {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.translation-detail #install {
+  scroll-margin-top: 7rem;
+}
+
+@media (max-width: 960px) {
+  .translation-detail__overview,
+  .translation-detail__sections {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .translation-detail__media {
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 4px solid var(--ink);
+  }
+
+  .translation-detail__media img {
+    position: static;
+    height: auto;
+    max-height: 25rem;
+  }
+
+  .translation-detail__sections {
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .translation-detail__actions {
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .translation-detail__actions .btn {
+    min-width: 0;
+    width: 100%;
+    padding-inline: 2.5rem;
+  }
+}
+
+@media (max-width: 350px) {
+  .translation-detail__actions .btn {
+    padding-inline: 1.625rem;
+  }
+
+  .translation-detail__actions .btn::before {
+    left: 0.375rem;
+    width: 16px;
+    height: 16px;
+    margin-top: -8px;
+  }
+}

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=2" sizes="16x16 32x32 48x48">
+    <link rel="preload" href="fonts/fonts8bitoperator_jve.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="js/sounds.js" defer></script>
+    <script src="js/navigation.js" defer blocking="render"></script>
+    <script src="js/admin.js" defer></script>
+    <title>Панель управления — DumpyCats</title>
+</head>
+<body>
+    <a class="skip-link" href="#main">К содержимому</a>
+    <header class="header">
+        <div class="container header__inner">
+            <div class="container-svg">
+                <a href="index.html" class="logo-link" aria-label="На главную">
+                    <img src="./img/cat.svg" width="400" height="70" alt="DumpyCats">
+                </a>
+            </div>
+            <nav class="header__nav" aria-label="Панель управления">
+                <ul class="nav">
+                    <li class="nav__link"><a href="#new-translation">Добавить</a></li>
+                    <li class="nav__link"><a href="#cards">Карточки</a></li>
+                    <li class="nav__link"><a href="#messages">Письма</a></li>
+                    <li class="nav__link"><a href="translations.html">Каталог</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="translations" id="main">
+      <div class="translations__inner">
+        <div class="admin-heading admin-toolbar">
+          <h1 class="translations__heading highlight-yellow">Панель управления</h1>
+          <button type="button" class="btn btn-small" id="admin-logout">Выйти</button>
+        </div>
+        <p class="contact-form__status" role="alert" id="logout-status" hidden></p>
+
+        <div class="admin-grid">
+          <form class="contact-form admin-panel" id="new-translation" action="/api/translations"
+                method="post" aria-labelledby="form-title">
+            <h2 class="preview__title" id="form-title">Новый перевод</h2>
+            <label class="contact-form__field">
+              <span class="contact-form__label">Название игры</span>
+              <input class="contact-form__input" name="title" maxlength="100" required
+                     placeholder="Например, Undertale">
+            </label>
+            <label class="contact-form__field">
+              <span class="contact-form__label">Описание</span>
+              <textarea class="contact-form__input" name="description" rows="3" maxlength="1000"
+                        placeholder="Что переведено в игре?" required></textarea>
+            </label>
+            <label class="contact-form__field">
+              <span class="contact-form__label">Объём перевода <small>(по желанию)</small></span>
+              <input class="contact-form__input" name="scope" maxlength="100" placeholder="Например, главы 1–3">
+            </label>
+            <details>
+              <summary>Обложка и ссылки</summary>
+              <label class="contact-form__field">
+                <span class="contact-form__label">Обложка</span>
+                <input class="contact-form__input" name="cover_path" maxlength="255" placeholder="/img/game.jpg">
+              </label>
+              <label class="contact-form__field">
+                <span class="contact-form__label">Страница игры</span>
+                <input class="contact-form__input" name="page_path" maxlength="255" placeholder="/game.html">
+              </label>
+              <label class="contact-form__field">
+                <span class="contact-form__label">Ссылка на релиз</span>
+                <input class="contact-form__input" name="release_url" type="url" maxlength="500"
+                       placeholder="https://gamejolt.com/games/...">
+              </label>
+            </details>
+            <button class="btn" type="submit">Добавить перевод</button>
+            <p class="contact-form__status" role="status"></p>
+          </form>
+
+          <section class="preview admin-panel" id="cards" aria-labelledby="cards-title">
+            <div class="admin-heading">
+              <h2 class="preview__title" id="cards-title">Переводы</h2>
+              <button type="button" class="btn btn-small" aria-label="Обновить переводы">Обновить</button>
+            </div>
+            <p role="status">Загрузка переводов…</p>
+            <ul class="list-reset" id="card-list"></ul>
+          </section>
+
+          <section class="preview admin-panel" id="messages" aria-labelledby="messages-title">
+            <div class="admin-heading">
+              <h2 class="preview__title" id="messages-title">Письма<span> посетителей</span></h2>
+              <button type="button" class="btn btn-small" aria-label="Обновить письма">Обновить</button>
+            </div>
+            <p role="status">Загрузка писем…</p>
+            <ul class="list-reset" id="message-list"></ul>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <template id="card-row">
+      <li class="admin-card">
+        <img alt="" width="136" height="76" loading="lazy">
+        <div class="admin-card__info">
+          <h3></h3>
+          <p></p>
+        </div>
+        <button class="btn btn-small" type="button">Удалить</button>
+      </li>
+    </template>
+
+    <template id="message-row">
+      <li class="admin-letter">
+        <div class="admin-heading">
+          <h3></h3>
+        </div>
+        <p class="admin-letter__email"></p>
+        <p class="admin-letter__text"></p>
+      </li>
+    </template>
+
+    <dialog class="preview admin-dialog" aria-labelledby="delete-title" aria-describedby="delete-description">
+      <h2 class="preview__title" id="delete-title">Удалить перевод?</h2>
+      <p id="delete-description"></p>
+      <form method="dialog">
+        <button class="btn btn-small" value="cancel" autofocus>Отмена</button>
+        <button class="btn btn-small" value="delete">Удалить</button>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>© DumpyCats</p>
+        <ul class="footer-links list-reset">
+          <li>
+            <a href="https://youtube.com/@dumpy_1225?si=F_a1r2VQlKEZzJpb" title="YouTube">
+              <img src="img/youtube.svg" alt="YouTube" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/TheDumpyCats" title="Telegram">
+              <img src="img/telegram.svg" alt="Telegram" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://gamejolt.com/games/deltarune-russifikator-dumpycats/1083434" title="Game Jolt">
+              <img src="img/gamejolt.svg" alt="Game Jolt" width="36" height="36">
+            </a>
+          </li>
+          <li>
+            <a href="https://www.tiktok.com/@dumpycats_official?_r=1&amp;_t=ZT-98fM81YxzCA" title="TikTok">
+              <img src="img/tiktok.svg" alt="TikTok" width="36" height="36">
+            </a>
+          </li>
+        </ul>
+      </div>
+    </footer>
+</body>
+</html>
