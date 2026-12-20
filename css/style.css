@@ -341,6 +341,45 @@ main {
   border: 0;
 }
 
+.video-card__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--media-bg);
+  cursor: pointer;
+}
+
+.video-card__play img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video-card__play::before,
+.video-card__play::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+}
+
+.video-card__play::before {
+  width: 68px;
+  height: 48px;
+  border-radius: 14px;
+  background: #f03;
+}
+
+.video-card__play::after {
+  border-left: 18px solid #fff;
+  border-block: 11px solid transparent;
+}
+
 .scale-videos .video-card__frame iframe:not(:fullscreen) {
   --crop: calc(100% - 100% / var(--player-scale));
   width: calc(100% * var(--player-scale));
