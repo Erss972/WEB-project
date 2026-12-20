@@ -329,7 +329,6 @@ main {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  overflow: clip;
   background: var(--media-bg);
   border: 2px solid var(--muted);
 }
@@ -337,13 +336,21 @@ main {
 .video-card__frame iframe {
   position: absolute;
   inset: 0;
-  width: var(--player-size, 100%);
-  height: var(--player-size, 100%);
+  width: 100%;
+  height: 100%;
   border: 0;
 }
 
-.video-card__frame iframe:not([src]) {
-  display: none;
+.scale-videos .video-card__frame iframe:not(:fullscreen) {
+  --crop: calc(100% - 100% / var(--player-scale));
+  width: calc(100% * var(--player-scale));
+  height: calc(100% * var(--player-scale));
+  clip-path: inset(0 var(--crop) var(--crop) 0);
+}
+
+body.scale-videos {
+  overflow-x: clip;
+  touch-action: pan-y pinch-zoom;
 }
 
 .btn {
